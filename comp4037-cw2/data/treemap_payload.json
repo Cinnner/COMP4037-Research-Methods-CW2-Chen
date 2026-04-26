@@ -1,0 +1,991 @@
+{
+ "chapter_mean_growth": 358.3455194094168,
+ "chapter_total_f23": 648811.0,
+ "chapter_total_f98": 141555.0,
+ "blocks": [
+  {
+   "block_code": "A30-A49",
+   "block_name": "Other bacterial diseases",
+   "block_f23": 266342.0,
+   "block_f98": 21260.0,
+   "n_leaves": 4,
+   "block_growth": 1152.7845719661336
+  },
+  {
+   "block_code": "A00-A09",
+   "block_name": "Intestinal infections",
+   "block_f23": 203152.0,
+   "block_f98": 39481.0,
+   "n_leaves": 4,
+   "block_growth": 414.5563688862997
+  },
+  {
+   "block_code": "B25-B34",
+   "block_name": "Other viral diseases",
+   "block_f23": 96663.0,
+   "block_f98": 40232.0,
+   "n_leaves": 4,
+   "block_growth": 140.26396897991646
+  },
+  {
+   "block_code": "B99",
+   "block_name": "Other infectious diseases",
+   "block_f23": 21605.0,
+   "block_f98": 199.0,
+   "n_leaves": 1,
+   "block_growth": 10756.78391959799
+  },
+  {
+   "block_code": "B00-B09",
+   "block_name": "Viral skin/mucous infections",
+   "block_f23": 20362.0,
+   "block_f98": 13075.0,
+   "n_leaves": 4,
+   "block_growth": 55.732313575525815
+  },
+  {
+   "block_code": "B35-B49",
+   "block_name": "Mycoses",
+   "block_f23": 11321.0,
+   "block_f98": 3424.0,
+   "n_leaves": 4,
+   "block_growth": 230.63668224299064
+  },
+  {
+   "block_code": "A15-A19",
+   "block_name": "Tuberculosis",
+   "block_f23": 6134.0,
+   "block_f98": 4951.0,
+   "n_leaves": 4,
+   "block_growth": 23.89416279539487
+  },
+  {
+   "block_code": "A80-A89",
+   "block_name": "Viral & prion CNS infections",
+   "block_f23": 5945.0,
+   "block_f98": 2202.0,
+   "n_leaves": 4,
+   "block_growth": 169.98183469573115
+  },
+  {
+   "block_code": "B50-B64",
+   "block_name": "Protozoal diseases",
+   "block_f23": 4510.0,
+   "block_f98": 2495.0,
+   "n_leaves": 4,
+   "block_growth": 80.7615230460922
+  },
+  {
+   "block_code": "B15-B19",
+   "block_name": "Viral hepatitis",
+   "block_f23": 4327.0,
+   "block_f98": 4654.0,
+   "n_leaves": 4,
+   "block_growth": -7.026214009454234
+  },
+  {
+   "block_code": "B20-B24",
+   "block_name": "HIV disease",
+   "block_f23": 3000.0,
+   "block_f98": 4171.0,
+   "n_leaves": 4,
+   "block_growth": -28.074802205706064
+  },
+  {
+   "block_code": "A50-A64",
+   "block_name": "Sexually transmitted infections",
+   "block_f23": 2795.0,
+   "block_f98": 3372.0,
+   "n_leaves": 4,
+   "block_growth": -17.11150652431791
+  },
+  {
+   "block_code": "A65-A79",
+   "block_name": "Spirochaetal / Chlamydial / Rickettsial",
+   "block_f23": 771.0,
+   "block_f98": 321.0,
+   "n_leaves": 4,
+   "block_growth": 140.18691588785046
+  },
+  {
+   "block_code": "B65-B83",
+   "block_name": "Helminthiases",
+   "block_f23": 770.0,
+   "block_f98": 503.0,
+   "n_leaves": 4,
+   "block_growth": 53.08151093439364
+  },
+  {
+   "block_code": "B85-B89",
+   "block_name": "Pediculosis / acariasis",
+   "block_f23": 682.0,
+   "block_f98": 558.0,
+   "n_leaves": 4,
+   "block_growth": 22.222222222222232
+  },
+  {
+   "block_code": "A20-A28",
+   "block_name": "Zoonotic bacterial",
+   "block_f23": 359.0,
+   "block_f98": 157.0,
+   "n_leaves": 4,
+   "block_growth": 128.66242038216564
+  },
+  {
+   "block_code": "A90-A99",
+   "block_name": "Arthropod-borne viral fevers",
+   "block_f23": 48.0,
+   "block_f98": 17.0,
+   "n_leaves": 4,
+   "block_growth": 182.3529411764706
+  },
+  {
+   "block_code": "B95-B98",
+   "block_name": "Infectious agents (supplementary)",
+   "block_f23": 25.0,
+   "block_f98": 483.0,
+   "n_leaves": 3,
+   "block_growth": -94.824016563147
+  }
+ ],
+ "leaves": [
+  {
+   "type": "leaf",
+   "code": "A09",
+   "desc": "Other gastroenteritis and colitis of infectious and unspecified origin",
+   "block_code": "A00-A09",
+   "block_name": "Intestinal infections",
+   "f98": 10450.0,
+   "f23": 137090.0,
+   "growth": 1211.866028708134
+  },
+  {
+   "type": "leaf",
+   "code": "A08",
+   "desc": "Viral and other specified intestinal infections",
+   "block_code": "A00-A09",
+   "block_name": "Intestinal infections",
+   "f98": 19004.0,
+   "f23": 30850.0,
+   "growth": 62.33424542201642
+  },
+  {
+   "type": "leaf",
+   "code": "A04",
+   "desc": "Other bacterial intestinal infections",
+   "block_code": "A00-A09",
+   "block_name": "Intestinal infections",
+   "f98": 7231.0,
+   "f23": 30076.0,
+   "growth": 315.9314064444752
+  },
+  {
+   "type": "leaf_other",
+   "code": "A00-A09-OTH",
+   "desc": "Other intestinal infections (7 codes)",
+   "block_code": "A00-A09",
+   "block_name": "Intestinal infections",
+   "f98": 2796.0,
+   "f23": 5136.0,
+   "growth": 83.69098712446352
+  },
+  {
+   "type": "leaf",
+   "code": "A15",
+   "desc": "Respiratory tuberculosis, bacteriologically and histologically confirmed",
+   "block_code": "A15-A19",
+   "block_name": "Tuberculosis",
+   "f98": 979.0,
+   "f23": 2634.0,
+   "growth": 169.050051072523
+  },
+  {
+   "type": "leaf",
+   "code": "A16",
+   "desc": "Respiratory tuberculosis, not confirmed bacteriologically or histologically",
+   "block_code": "A15-A19",
+   "block_name": "Tuberculosis",
+   "f98": 2388.0,
+   "f23": 1470.0,
+   "growth": -38.44221105527639
+  },
+  {
+   "type": "leaf",
+   "code": "A18",
+   "desc": "Tuberculosis of other organs",
+   "block_code": "A15-A19",
+   "block_name": "Tuberculosis",
+   "f98": 1148.0,
+   "f23": 968.0,
+   "growth": -15.679442508710807
+  },
+  {
+   "type": "leaf_other",
+   "code": "A15-A19-OTH",
+   "desc": "Other tuberculosis (2 codes)",
+   "block_code": "A15-A19",
+   "block_name": "Tuberculosis",
+   "f98": 436.0,
+   "f23": 1062.0,
+   "growth": 143.57798165137615
+  },
+  {
+   "type": "leaf",
+   "code": "A27",
+   "desc": "Leptospirosis",
+   "block_code": "A20-A28",
+   "block_name": "Zoonotic bacterial",
+   "f98": 37.0,
+   "f23": 160.0,
+   "growth": 332.43243243243245
+  },
+  {
+   "type": "leaf",
+   "code": "A28",
+   "desc": "Other zoonotic bacterial diseases, not elsewhere classified",
+   "block_code": "A20-A28",
+   "block_name": "Zoonotic bacterial",
+   "f98": 77.0,
+   "f23": 89.0,
+   "growth": 15.58441558441559
+  },
+  {
+   "type": "leaf",
+   "code": "A23",
+   "desc": "Brucellosis",
+   "block_code": "A20-A28",
+   "block_name": "Zoonotic bacterial",
+   "f98": 7.0,
+   "f23": 50.0,
+   "growth": 614.2857142857143
+  },
+  {
+   "type": "leaf_other",
+   "code": "A20-A28-OTH",
+   "desc": "Other zoonotic bacterial (4 codes)",
+   "block_code": "A20-A28",
+   "block_name": "Zoonotic bacterial",
+   "f98": 36.0,
+   "f23": 60.0,
+   "growth": 66.66666666666667
+  },
+  {
+   "type": "leaf",
+   "code": "A41",
+   "desc": "Other sepsis",
+   "block_code": "A30-A49",
+   "block_name": "Other bacterial diseases",
+   "f98": 11822.0,
+   "f23": 230023.0,
+   "growth": 1845.7198443579766
+  },
+  {
+   "type": "leaf",
+   "code": "A49",
+   "desc": "Bacterial infection of unspecified site",
+   "block_code": "A30-A49",
+   "block_name": "Other bacterial diseases",
+   "f98": 1407.0,
+   "f23": 19626.0,
+   "growth": 1294.8827292110873
+  },
+  {
+   "type": "leaf",
+   "code": "A40",
+   "desc": "Streptococcal sepsis",
+   "block_code": "A30-A49",
+   "block_name": "Other bacterial diseases",
+   "f98": 1069.0,
+   "f23": 10771.0,
+   "growth": 907.5771749298409
+  },
+  {
+   "type": "leaf_other",
+   "code": "A30-A49-OTH",
+   "desc": "Other other bacterial diseases (12 codes)",
+   "block_code": "A30-A49",
+   "block_name": "Other bacterial diseases",
+   "f98": 6962.0,
+   "f23": 5922.0,
+   "growth": -14.938236139040505
+  },
+  {
+   "type": "leaf",
+   "code": "A63",
+   "desc": "Other predominantly sexually transmitted diseases, not elsewhere classified",
+   "block_code": "A50-A64",
+   "block_name": "Sexually transmitted infections",
+   "f98": 2597.0,
+   "f23": 1149.0,
+   "growth": -55.756642279553326
+  },
+  {
+   "type": "leaf",
+   "code": "A60",
+   "desc": "Anogenital herpesviral [herpes simplex] infection",
+   "block_code": "A50-A64",
+   "block_name": "Sexually transmitted infections",
+   "f98": 283.0,
+   "f23": 427.0,
+   "growth": 50.883392226148416
+  },
+  {
+   "type": "leaf",
+   "code": "A52",
+   "desc": "Late syphilis",
+   "block_code": "A50-A64",
+   "block_name": "Sexually transmitted infections",
+   "f98": 132.0,
+   "f23": 392.0,
+   "growth": 196.96969696969697
+  },
+  {
+   "type": "leaf_other",
+   "code": "A50-A64-OTH",
+   "desc": "Other sexually transmitted infections (8 codes)",
+   "block_code": "A50-A64",
+   "block_name": "Sexually transmitted infections",
+   "f98": 360.0,
+   "f23": 827.0,
+   "growth": 129.7222222222222
+  },
+  {
+   "type": "leaf",
+   "code": "A69",
+   "desc": "Other spirochaetal infections",
+   "block_code": "A65-A79",
+   "block_name": "Spirochaetal / Chlamydial / Rickettsial",
+   "f98": 119.0,
+   "f23": 613.0,
+   "growth": 415.1260504201681
+  },
+  {
+   "type": "leaf",
+   "code": "A74",
+   "desc": "Other diseases caused by chlamydiae",
+   "block_code": "A65-A79",
+   "block_name": "Spirochaetal / Chlamydial / Rickettsial",
+   "f98": 74.0,
+   "f23": 58.0,
+   "growth": -21.62162162162162
+  },
+  {
+   "type": "leaf",
+   "code": "A75",
+   "desc": "Typhus fever",
+   "block_code": "A65-A79",
+   "block_name": "Spirochaetal / Chlamydial / Rickettsial",
+   "f98": 15.0,
+   "f23": 28.0,
+   "growth": 86.66666666666667
+  },
+  {
+   "type": "leaf_other",
+   "code": "A65-A79-OTH",
+   "desc": "Other spirochaetal / chlamydial / rickettsial (7 codes)",
+   "block_code": "A65-A79",
+   "block_name": "Spirochaetal / Chlamydial / Rickettsial",
+   "f98": 113.0,
+   "f23": 72.0,
+   "growth": -36.283185840707965
+  },
+  {
+   "type": "leaf",
+   "code": "A87",
+   "desc": "Viral meningitis",
+   "block_code": "A80-A89",
+   "block_name": "Viral & prion CNS infections",
+   "f98": 1481.0,
+   "f23": 4125.0,
+   "growth": 178.52802160702228
+  },
+  {
+   "type": "leaf",
+   "code": "A86",
+   "desc": "Unspecified viral encephalitis",
+   "block_code": "A80-A89",
+   "block_name": "Viral & prion CNS infections",
+   "f98": 439.0,
+   "f23": 1222.0,
+   "growth": 178.3599088838269
+  },
+  {
+   "type": "leaf",
+   "code": "A81",
+   "desc": "Atypical virus infections of central nervous system",
+   "block_code": "A80-A89",
+   "block_name": "Viral & prion CNS infections",
+   "f98": 144.0,
+   "f23": 285.0,
+   "growth": 97.91666666666667
+  },
+  {
+   "type": "leaf_other",
+   "code": "A80-A89-OTH",
+   "desc": "Other viral & prion cns infections (6 codes)",
+   "block_code": "A80-A89",
+   "block_name": "Viral & prion CNS infections",
+   "f98": 138.0,
+   "f23": 313.0,
+   "growth": 126.81159420289853
+  },
+  {
+   "type": "leaf",
+   "code": "A92",
+   "desc": "Other mosquito-borne viral fevers",
+   "block_code": "A90-A99",
+   "block_name": "Arthropod-borne viral fevers",
+   "f98": 2.0,
+   "f23": 26.0,
+   "growth": 1200.0
+  },
+  {
+   "type": "leaf",
+   "code": "A99",
+   "desc": "Unspecified viral haemorrhagic fever",
+   "block_code": "A90-A99",
+   "block_name": "Arthropod-borne viral fevers",
+   "f98": 2.0,
+   "f23": 11.0,
+   "growth": 450.0
+  },
+  {
+   "type": "leaf",
+   "code": "A93",
+   "desc": "Other arthropod-borne viral fevers, not elsewhere classified",
+   "block_code": "A90-A99",
+   "block_name": "Arthropod-borne viral fevers",
+   "f98": 3.0,
+   "f23": 4.0,
+   "growth": 33.33333333333333
+  },
+  {
+   "type": "leaf_other",
+   "code": "A90-A99-OTH",
+   "desc": "Other arthropod-borne viral fevers (2 codes)",
+   "block_code": "A90-A99",
+   "block_name": "Arthropod-borne viral fevers",
+   "f98": 10.0,
+   "f23": 7.0,
+   "growth": -30.000000000000004
+  },
+  {
+   "type": "leaf",
+   "code": "B02",
+   "desc": "Zoster [herpes zoster]",
+   "block_code": "B00-B09",
+   "block_name": "Viral skin/mucous infections",
+   "f98": 3448.0,
+   "f23": 5747.0,
+   "growth": 66.67633410672853
+  },
+  {
+   "type": "leaf",
+   "code": "B00",
+   "desc": "Herpesviral [herpes simplex] infections",
+   "block_code": "B00-B09",
+   "block_name": "Viral skin/mucous infections",
+   "f98": 2297.0,
+   "f23": 4285.0,
+   "growth": 86.54767087505442
+  },
+  {
+   "type": "leaf",
+   "code": "B01",
+   "desc": "Varicella [chickenpox]",
+   "block_code": "B00-B09",
+   "block_name": "Viral skin/mucous infections",
+   "f98": 2816.0,
+   "f23": 3673.0,
+   "growth": 30.433238636363647
+  },
+  {
+   "type": "leaf_other",
+   "code": "B00-B09-OTH",
+   "desc": "Other viral skin/mucous infections (5 codes)",
+   "block_code": "B00-B09",
+   "block_name": "Viral skin/mucous infections",
+   "f98": 4514.0,
+   "f23": 6657.0,
+   "growth": 47.47452370403189
+  },
+  {
+   "type": "leaf",
+   "code": "B17",
+   "desc": "Other acute viral hepatitis",
+   "block_code": "B15-B19",
+   "block_name": "Viral hepatitis",
+   "f98": 891.0,
+   "f23": 2395.0,
+   "growth": 168.79910213243545
+  },
+  {
+   "type": "leaf",
+   "code": "B15",
+   "desc": "Acute hepatitis A",
+   "block_code": "B15-B19",
+   "block_name": "Viral hepatitis",
+   "f98": 454.0,
+   "f23": 696.0,
+   "growth": 53.303964757709245
+  },
+  {
+   "type": "leaf",
+   "code": "B18",
+   "desc": "Chronic viral hepatitis",
+   "block_code": "B15-B19",
+   "block_name": "Viral hepatitis",
+   "f98": 2499.0,
+   "f23": 580.0,
+   "growth": -76.79071628651461
+  },
+  {
+   "type": "leaf_other",
+   "code": "B15-B19-OTH",
+   "desc": "Other viral hepatitis (2 codes)",
+   "block_code": "B15-B19",
+   "block_name": "Viral hepatitis",
+   "f98": 810.0,
+   "f23": 656.0,
+   "growth": -19.012345679012345
+  },
+  {
+   "type": "leaf",
+   "code": "B20",
+   "desc": "Human immunodeficiency virus [HIV] disease resulting in infectious and parasitic diseases",
+   "block_code": "B20-B24",
+   "block_name": "HIV disease",
+   "f98": 1664.0,
+   "f23": 1414.0,
+   "growth": -15.024038461538458
+  },
+  {
+   "type": "leaf",
+   "code": "B24",
+   "desc": "Unspecified human immunodeficiency virus [HIV] disease",
+   "block_code": "B20-B24",
+   "block_name": "HIV disease",
+   "f98": 987.0,
+   "f23": 516.0,
+   "growth": -47.72036474164134
+  },
+  {
+   "type": "leaf",
+   "code": "B21",
+   "desc": "Human immunodeficiency virus [HIV] disease resulting in malignant neoplasms",
+   "block_code": "B20-B24",
+   "block_name": "HIV disease",
+   "f98": 763.0,
+   "f23": 430.0,
+   "growth": -43.643512450851894
+  },
+  {
+   "type": "leaf_other",
+   "code": "B20-B24-OTH",
+   "desc": "Other hiv disease (2 codes)",
+   "block_code": "B20-B24",
+   "block_name": "HIV disease",
+   "f98": 757.0,
+   "f23": 640.0,
+   "growth": -15.455746367239097
+  },
+  {
+   "type": "leaf",
+   "code": "B34",
+   "desc": "Viral infection of unspecified site",
+   "block_code": "B25-B34",
+   "block_name": "Other viral diseases",
+   "f98": 37386.0,
+   "f23": 89925.0,
+   "growth": 140.53121489327555
+  },
+  {
+   "type": "leaf",
+   "code": "B27",
+   "desc": "Infectious mononucleosis",
+   "block_code": "B25-B34",
+   "block_name": "Other viral diseases",
+   "f98": 2217.0,
+   "f23": 5262.0,
+   "growth": 137.34776725304468
+  },
+  {
+   "type": "leaf",
+   "code": "B25",
+   "desc": "Cytomegaloviral disease",
+   "block_code": "B25-B34",
+   "block_name": "Other viral diseases",
+   "f98": 295.0,
+   "f23": 845.0,
+   "growth": 186.44067796610167
+  },
+  {
+   "type": "leaf_other",
+   "code": "B25-B34-OTH",
+   "desc": "Other other viral diseases (3 codes)",
+   "block_code": "B25-B34",
+   "block_name": "Other viral diseases",
+   "f98": 334.0,
+   "f23": 631.0,
+   "growth": 88.92215568862277
+  },
+  {
+   "type": "leaf",
+   "code": "B37",
+   "desc": "Candidiasis",
+   "block_code": "B35-B49",
+   "block_name": "Mycoses",
+   "f98": 2559.0,
+   "f23": 7835.0,
+   "growth": 206.17428683079328
+  },
+  {
+   "type": "leaf",
+   "code": "B44",
+   "desc": "Aspergillosis",
+   "block_code": "B35-B49",
+   "block_name": "Mycoses",
+   "f98": 428.0,
+   "f23": 1635.0,
+   "growth": 282.0093457943925
+  },
+  {
+   "type": "leaf",
+   "code": "B35",
+   "desc": "Dermatophytosis",
+   "block_code": "B35-B49",
+   "block_name": "Mycoses",
+   "f98": 231.0,
+   "f23": 778.0,
+   "growth": 236.79653679653677
+  },
+  {
+   "type": "leaf_other",
+   "code": "B35-B49-OTH",
+   "desc": "Other mycoses (9 codes)",
+   "block_code": "B35-B49",
+   "block_name": "Mycoses",
+   "f98": 206.0,
+   "f23": 1073.0,
+   "growth": 420.873786407767
+  },
+  {
+   "type": "leaf",
+   "code": "B50",
+   "desc": "Plasmodium falciparum malaria",
+   "block_code": "B50-B64",
+   "block_name": "Protozoal diseases",
+   "f98": 1127.0,
+   "f23": 2292.0,
+   "growth": 103.37178349600711
+  },
+  {
+   "type": "leaf",
+   "code": "B59",
+   "desc": "Pneumocystosis",
+   "block_code": "B50-B64",
+   "block_name": "Protozoal diseases",
+   "f98": 175.0,
+   "f23": 1218.0,
+   "growth": 596.0
+  },
+  {
+   "type": "leaf",
+   "code": "B54",
+   "desc": "Unspecified malaria",
+   "block_code": "B50-B64",
+   "block_name": "Protozoal diseases",
+   "f98": 468.0,
+   "f23": 392.0,
+   "growth": -16.23931623931624
+  },
+  {
+   "type": "leaf_other",
+   "code": "B50-B64-OTH",
+   "desc": "Other protozoal diseases (7 codes)",
+   "block_code": "B50-B64",
+   "block_name": "Protozoal diseases",
+   "f98": 725.0,
+   "f23": 608.0,
+   "growth": -16.137931034482754
+  },
+  {
+   "type": "leaf",
+   "code": "B80",
+   "desc": "Enterobiasis",
+   "block_code": "B65-B83",
+   "block_name": "Helminthiases",
+   "f98": 245.0,
+   "f23": 359.0,
+   "growth": 46.53061224489796
+  },
+  {
+   "type": "leaf",
+   "code": "B67",
+   "desc": "Echinococcosis",
+   "block_code": "B65-B83",
+   "block_name": "Helminthiases",
+   "f98": 56.0,
+   "f23": 144.0,
+   "growth": 157.14285714285717
+  },
+  {
+   "type": "leaf",
+   "code": "B65",
+   "desc": "Schistosomiasis [bilharziasis]",
+   "block_code": "B65-B83",
+   "block_name": "Helminthiases",
+   "f98": 79.0,
+   "f23": 84.0,
+   "growth": 6.329113924050622
+  },
+  {
+   "type": "leaf_other",
+   "code": "B65-B83-OTH",
+   "desc": "Other helminthiases (12 codes)",
+   "block_code": "B65-B83",
+   "block_name": "Helminthiases",
+   "f98": 123.0,
+   "f23": 183.0,
+   "growth": 48.78048780487805
+  },
+  {
+   "type": "leaf",
+   "code": "B86",
+   "desc": "Scabies",
+   "block_code": "B85-B89",
+   "block_name": "Pediculosis / acariasis",
+   "f98": 467.0,
+   "f23": 551.0,
+   "growth": 17.987152034261243
+  },
+  {
+   "type": "leaf",
+   "code": "B87",
+   "desc": "Myiasis",
+   "block_code": "B85-B89",
+   "block_name": "Pediculosis / acariasis",
+   "f98": 11.0,
+   "f23": 53.0,
+   "growth": 381.8181818181818
+  },
+  {
+   "type": "leaf",
+   "code": "B88",
+   "desc": "Other infestations",
+   "block_code": "B85-B89",
+   "block_name": "Pediculosis / acariasis",
+   "f98": 13.0,
+   "f23": 46.0,
+   "growth": 253.84615384615384
+  },
+  {
+   "type": "leaf_other",
+   "code": "B85-B89-OTH",
+   "desc": "Other pediculosis / acariasis (2 codes)",
+   "block_code": "B85-B89",
+   "block_name": "Pediculosis / acariasis",
+   "f98": 67.0,
+   "f23": 32.0,
+   "growth": -52.23880597014925
+  },
+  {
+   "type": "leaf",
+   "code": "B96",
+   "desc": "Other specified bacterial agents as the cause of diseases classified to other chapters",
+   "block_code": "B95-B98",
+   "block_name": "Infectious agents (supplementary)",
+   "f98": 232.0,
+   "f23": 17.0,
+   "growth": -92.67241379310344
+  },
+  {
+   "type": "leaf",
+   "code": "B95",
+   "desc": "Streptococcus and staphylococcus as the cause of diseases classified to other chapters",
+   "block_code": "B95-B98",
+   "block_name": "Infectious agents (supplementary)",
+   "f98": 115.0,
+   "f23": 4.0,
+   "growth": -96.52173913043478
+  },
+  {
+   "type": "leaf",
+   "code": "B97",
+   "desc": "Viral agents as the cause of diseases classified to other chapters",
+   "block_code": "B95-B98",
+   "block_name": "Infectious agents (supplementary)",
+   "f98": 136.0,
+   "f23": 4.0,
+   "growth": -97.05882352941177
+  },
+  {
+   "type": "leaf",
+   "code": "B99",
+   "desc": "Other and unspecified infectious diseases",
+   "block_code": "B99",
+   "block_name": "Other infectious diseases",
+   "f98": 199.0,
+   "f23": 21605.0,
+   "growth": 10756.78391959799
+  }
+ ],
+ "a41_series": [
+  {
+   "year": 1998,
+   "fce": 11822.0,
+   "er_pct": 65.06513280324818,
+   "los": 14.7
+  },
+  {
+   "year": 1999,
+   "fce": 13006.0,
+   "er_pct": 65.23912040596647,
+   "los": 15.5
+  },
+  {
+   "year": 2000,
+   "fce": 14194.0,
+   "er_pct": 62.92799774552628,
+   "los": 15.0
+  },
+  {
+   "year": 2001,
+   "fce": 16224.0,
+   "er_pct": 59.44896449704142,
+   "los": 15.7
+  },
+  {
+   "year": 2002,
+   "fce": 18954.0,
+   "er_pct": 58.05107101403397,
+   "los": 16.1
+  },
+  {
+   "year": 2003,
+   "fce": 21729.0,
+   "er_pct": 56.64779787380919,
+   "los": 16.8
+  },
+  {
+   "year": 2004,
+   "fce": 25355.0,
+   "er_pct": 54.364030763163086,
+   "los": 15.8
+  },
+  {
+   "year": 2005,
+   "fce": 28192.0,
+   "er_pct": 53.40876844494892,
+   "los": 15.2
+  },
+  {
+   "year": 2006,
+   "fce": 31146.0,
+   "er_pct": 53.34874462210236,
+   "los": 14.2
+  },
+  {
+   "year": 2007,
+   "fce": 32048.0,
+   "er_pct": 53.28881677483774,
+   "los": 13.8
+  },
+  {
+   "year": 2008,
+   "fce": 33036.0,
+   "er_pct": 52.267223634822614,
+   "los": 13.3
+  },
+  {
+   "year": 2009,
+   "fce": 35012.0,
+   "er_pct": 49.911458928367416,
+   "los": 12.9
+  },
+  {
+   "year": 2010,
+   "fce": 40832.0,
+   "er_pct": 50.93798981191222,
+   "los": 12.1
+  },
+  {
+   "year": 2011,
+   "fce": 48425.0,
+   "er_pct": 50.8435725348477,
+   "los": 11.4
+  },
+  {
+   "year": 2012,
+   "fce": 65968.0,
+   "er_pct": 51.91456463739995,
+   "los": 10.0
+  },
+  {
+   "year": 2013,
+   "fce": 75344.0,
+   "er_pct": 51.85681673391378,
+   "los": 9.9
+  },
+  {
+   "year": 2014,
+   "fce": 92953.0,
+   "er_pct": 52.45123879810226,
+   "los": 9.6
+  },
+  {
+   "year": 2015,
+   "fce": 115841.0,
+   "er_pct": 51.85728714358474,
+   "los": 10.0
+  },
+  {
+   "year": 2016,
+   "fce": 142668.0,
+   "er_pct": 50.082709507387776,
+   "los": 10.0
+  },
+  {
+   "year": 2017,
+   "fce": 393539.0,
+   "er_pct": 45.991629800350154,
+   "los": 11.0
+  },
+  {
+   "year": 2018,
+   "fce": 299061.0,
+   "er_pct": 45.68399089149037,
+   "los": 10.0
+  },
+  {
+   "year": 2019,
+   "fce": 276587.0,
+   "er_pct": 45.38788880171519,
+   "los": 10.0
+  },
+  {
+   "year": 2020,
+   "fce": 193761.0,
+   "er_pct": 44.825842145736246,
+   "los": 10.0
+  },
+  {
+   "year": 2021,
+   "fce": 225027.0,
+   "er_pct": 44.61197989574585,
+   "los": 10.0
+  },
+  {
+   "year": 2022,
+   "fce": 226142.0,
+   "er_pct": 44.19479795880464,
+   "los": 11.516243
+  },
+  {
+   "year": 2023,
+   "fce": 230023.0,
+   "er_pct": 43.52695165266082,
+   "los": 11.0
+  }
+ ]
+}

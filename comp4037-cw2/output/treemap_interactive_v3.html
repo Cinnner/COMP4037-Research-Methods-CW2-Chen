@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter I Treemap — Interactive | NHS HES 1998-2024</title>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #222;
+         display: flex; flex-direction: column; overflow: hidden; }
+
+  header {
+    padding: 14px 24px 10px;
+    border-bottom: 1px solid #e0e0e0;
+    flex-shrink: 0;
+  }
+  h1 { font-size: 18px; font-weight: 700; }
+  .sub { font-size: 11.5px; color: #444; margin-top: 4px; line-height: 1.55; }
+  .sub em { color: #666; font-style: italic; }
+
+  /* Main layout: treemap grows, sidebar fixed width */
+  #container {
+    display: flex; flex: 1 1 auto;
+    padding: 8px 16px; gap: 12px;
+    min-height: 0;  /* crucial so flex children can scroll */
+  }
+  #tm {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+  }
+  #side {
+    flex: 0 0 360px;
+    padding: 8px 10px;
+    border-left: 1px solid #eee;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #side h3 { font-size: 13px; color: #6d0000; margin-bottom: 4px; }
+
+  .finding {
+    background: #fafafa;
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    font-size: 11px;
+    line-height: 1.55;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .finding b { color: #6d0000; }
+  .finding ul { padding-left: 18px; margin-top: 4px; margin-bottom: 4px; }
+
+  #spark-section {
+    flex-shrink: 0;
+    display: flex; flex-direction: column;
+  }
+  #spark {
+    width: 100%;
+    height: 180px;
+    margin-bottom: 6px;
+  }
+  .hint {
+    font-size: 10px;
+    color: #777;
+    line-height: 1.5;
+  }
+
+  footer {
+    padding: 8px 24px 10px;
+    font-size: 9.5px;
+    color: #666;
+    border-top: 1px solid #eee;
+    line-height: 1.55;
+    flex-shrink: 0;
+  }
+  footer .line2 { color: #777; font-style: italic; margin-top: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Inside the 358% Surge — Chapter I: Infectious &amp; Parasitic Diseases, 1998/99 – 2023/24</h1>
+  <div class="sub">
+    Focus cohort: All patients, both sexes, all ages &nbsp;|&nbsp;
+    England (NHS HES only; Wales/PEDW excluded) &nbsp;|&nbsp;
+    26 financial years 1998/99 – 2023/24<br>
+    <em>Size = FCE 2023/24 &nbsp;·&nbsp; Colour = 25-year growth rate vs. Chapter mean (+358%) &nbsp;·&nbsp;
+    Hierarchy: ICD-10 official block → 3-character code &nbsp;·&nbsp;
+    <strong>Click any tile to zoom in; hover for full details.</strong></em>
+  </div>
+</header>
+
+<div id="container">
+  <div id="tm"></div>
+  <div id="side">
+    <section>
+      <h3>Unique Observation</h3>
+      <div class="finding">
+        Chapter I's 358% growth is dominated by a handful of codes:
+        <ul>
+          <li><b>A41</b> <i>Other sepsis</i> — 43.0% of total increase</li>
+          <li>A41 + A09 combined — 68.0%</li>
+          <li>Top 5 codes — 87.1%</li>
+        </ul>
+        A41's simultaneous FCE rise (+1,846%), LOS decline (14.7 → 11.0 days)
+        and falling emergency share (65% → 44%) are consistent with
+        <b>either</b> diagnostic reclassification (UK Sepsis Six, 2012)
+        <b>or</b> genuine early-sepsis recognition. These mechanisms cannot
+        be separated from aggregated data.
+      </div>
+    </section>
+
+    <section id="spark-section">
+      <h3>A41 Sepsis — 25-year trajectory</h3>
+      <div id="spark"></div>
+      <div class="hint">
+        <span style="color:#c0392b;">●</span> solid red = admissions (FCE, thousands; left axis)
+        &nbsp;|&nbsp;
+        <span style="color:#2980b9;">-</span>-- dashed blue = emergency share % (right axis).
+        Dotted vertical = Sepsis Six launch (2012).
+        The 2017/18 peak is a one-off HES re-coding audit.
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <b>Source:</b> NHS Hospital Episode Statistics (Admitted Patient Care, Primary diagnosis, 3-character), England only.
+  Block grouping per WHO ICD-10 Volume 1, 2010 ed.
+  COVID-19 (U07) codes belong to ICD-10 Chapter XXII and are excluded from Chapter I.
+  <span class="line2">
+    Growth rates computed from absolute FCE counts; England's population grew ~14% over the same period, so population-adjusted rates would be correspondingly lower.
+    Blocks with &lt;0.5% share shown unlabelled due to space constraints.
+  </span>
+</footer>
+
+<script>
+const D = {"ids": ["Chapter I", "blk_A30-A49", "blk_A00-A09", "blk_B25-B34", "blk_B99", "blk_B00-B09", "blk_B35-B49", "blk_A15-A19", "blk_A80-A89", "blk_B50-B64", "blk_B15-B19", "blk_B20-B24", "blk_A50-A64", "blk_A65-A79", "blk_B65-B83", "blk_B85-B89", "blk_A20-A28", "blk_A90-A99", "blk_B95-B98", "A09", "A08", "A04", "A00-A09-OTH", "A15", "A16", "A18", "A15-A19-OTH", "A27", "A28", "A23", "A20-A28-OTH", "A41", "A49", "A40", "A30-A49-OTH", "A63", "A60", "A52", "A50-A64-OTH", "A69", "A74", "A75", "A65-A79-OTH", "A87", "A86", "A81", "A80-A89-OTH", "A92", "A99", "A93", "A90-A99-OTH", "B02", "B00", "B01", "B00-B09-OTH", "B17", "B15", "B18", "B15-B19-OTH", "B20", "B24", "B21", "B20-B24-OTH", "B34", "B27", "B25", "B25-B34-OTH", "B37", "B44", "B35", "B35-B49-OTH", "B50", "B59", "B54", "B50-B64-OTH", "B80", "B67", "B65", "B65-B83-OTH", "B86", "B87", "B88", "B85-B89-OTH", "B96", "B95", "B97", "B99"], "labels": ["<b>Chapter I</b><br>Infectious & Parasitic", "<b>A30-A49</b><br>Other bacterial diseases", "<b>A00-A09</b><br>Intestinal infections", "<b>B25-B34</b><br>Other viral diseases", "<b>B99</b><br>Other infectious diseases", "<b>B00-B09</b><br>Viral skin/mucous infections", "<b>B35-B49</b><br>Mycoses", "<b>A15-A19</b><br>Tuberculosis", "<b>A80-A89</b><br>Viral & prion CNS infections", "<b>B50-B64</b><br>Protozoal diseases", "<b>B15-B19</b><br>Viral hepatitis", "<b>B20-B24</b><br>HIV disease", "<b>A50-A64</b><br>Sexually transmitted infections", "<b>A65-A79</b><br>Spirochaetal / Chlamydial / Rickettsial", "<b>B65-B83</b><br>Helminthiases", "<b>B85-B89</b><br>Pediculosis / acariasis", "<b>A20-A28</b><br>Zoonotic bacterial", "<b>A90-A99</b><br>Arthropod-borne viral fevers", "<b>B95-B98</b><br>Infectious agents (supplementary)", "<b>A09</b><br>Other gastroenteritis and coli\u2026", "<b>A08</b><br>Viral and other specified inte\u2026", "<b>A04</b><br>Other bacterial intestinal inf\u2026", "<b>+7 other codes</b>", "<b>A15</b><br>Respiratory tuberculosis, bact\u2026", "<b>A16</b><br>Respiratory tuberculosis, not \u2026", "<b>A18</b><br>Tuberculosis of other organs", "<b>+2 other codes</b>", "<b>A27</b><br>Leptospirosis", "<b>A28</b><br>Other zoonotic bacterial disea\u2026", "<b>A23</b><br>Brucellosis", "<b>+4 other codes</b>", "<b>A41</b><br>Other sepsis", "<b>A49</b><br>Bacterial infection of unspeci\u2026", "<b>A40</b><br>Streptococcal sepsis", "<b>+12 other codes</b>", "<b>A63</b><br>Other predominantly sexually t\u2026", "<b>A60</b><br>Anogenital herpesviral [herpes\u2026", "<b>A52</b><br>Late syphilis", "<b>+8 other codes</b>", "<b>A69</b><br>Other spirochaetal infections", "<b>A74</b><br>Other diseases caused by chlam\u2026", "<b>A75</b><br>Typhus fever", "<b>+7 other codes</b>", "<b>A87</b><br>Viral meningitis", "<b>A86</b><br>Unspecified viral encephalitis", "<b>A81</b><br>Atypical virus infections of c\u2026", "<b>+6 other codes</b>", "<b>A92</b><br>Other mosquito-borne viral fev\u2026", "<b>A99</b><br>Unspecified viral haemorrhagic\u2026", "<b>A93</b><br>Other arthropod-borne viral fe\u2026", "<b>+2 other codes</b>", "<b>B02</b><br>Zoster [herpes zoster]", "<b>B00</b><br>Herpesviral [herpes simplex] i\u2026", "<b>B01</b><br>Varicella [chickenpox]", "<b>+5 other codes</b>", "<b>B17</b><br>Other acute viral hepatitis", "<b>B15</b><br>Acute hepatitis A", "<b>B18</b><br>Chronic viral hepatitis", "<b>+2 other codes</b>", "<b>B20</b><br>Human immunodeficiency virus [\u2026", "<b>B24</b><br>Unspecified human immunodefici\u2026", "<b>B21</b><br>Human immunodeficiency virus [\u2026", "<b>+2 other codes</b>", "<b>B34</b><br>Viral infection of unspecified\u2026", "<b>B27</b><br>Infectious mononucleosis", "<b>B25</b><br>Cytomegaloviral disease", "<b>+3 other codes</b>", "<b>B37</b><br>Candidiasis", "<b>B44</b><br>Aspergillosis", "<b>B35</b><br>Dermatophytosis", "<b>+9 other codes</b>", "<b>B50</b><br>Plasmodium falciparum malaria", "<b>B59</b><br>Pneumocystosis", "<b>B54</b><br>Unspecified malaria", "<b>+7 other codes</b>", "<b>B80</b><br>Enterobiasis", "<b>B67</b><br>Echinococcosis", "<b>B65</b><br>Schistosomiasis [bilharziasis]", "<b>+12 other codes</b>", "<b>B86</b><br>Scabies", "<b>B87</b><br>Myiasis", "<b>B88</b><br>Other infestations", "<b>+2 other codes</b>", "<b>B96</b><br>Other specified bacterial agen\u2026", "<b>B95</b><br>Streptococcus and staphylococc\u2026", "<b>B97</b><br>Viral agents as the cause of d\u2026", "<b>B99</b><br>Other and unspecified infectio\u2026"], "parents": ["", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "Chapter I", "blk_A00-A09", "blk_A00-A09", "blk_A00-A09", "blk_A00-A09", "blk_A15-A19", "blk_A15-A19", "blk_A15-A19", "blk_A15-A19", "blk_A20-A28", "blk_A20-A28", "blk_A20-A28", "blk_A20-A28", "blk_A30-A49", "blk_A30-A49", "blk_A30-A49", "blk_A30-A49", "blk_A50-A64", "blk_A50-A64", "blk_A50-A64", "blk_A50-A64", "blk_A65-A79", "blk_A65-A79", "blk_A65-A79", "blk_A65-A79", "blk_A80-A89", "blk_A80-A89", "blk_A80-A89", "blk_A80-A89", "blk_A90-A99", "blk_A90-A99", "blk_A90-A99", "blk_A90-A99", "blk_B00-B09", "blk_B00-B09", "blk_B00-B09", "blk_B00-B09", "blk_B15-B19", "blk_B15-B19", "blk_B15-B19", "blk_B15-B19", "blk_B20-B24", "blk_B20-B24", "blk_B20-B24", "blk_B20-B24", "blk_B25-B34", "blk_B25-B34", "blk_B25-B34", "blk_B25-B34", "blk_B35-B49", "blk_B35-B49", "blk_B35-B49", "blk_B35-B49", "blk_B50-B64", "blk_B50-B64", "blk_B50-B64", "blk_B50-B64", "blk_B65-B83", "blk_B65-B83", "blk_B65-B83", "blk_B65-B83", "blk_B85-B89", "blk_B85-B89", "blk_B85-B89", "blk_B85-B89", "blk_B95-B98", "blk_B95-B98", "blk_B95-B98", "blk_B99"], "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 137090.0, 30850.0, 30076.0, 5136.0, 2634.0, 1470.0, 968.0, 1062.0, 160.0, 89.0, 50.0, 60.0, 230023.0, 19626.0, 10771.0, 5922.0, 1149.0, 427.0, 392.0, 827.0, 613.0, 58.0, 28.0, 72.0, 4125.0, 1222.0, 285.0, 313.0, 26.0, 11.0, 4.0, 7.0, 5747.0, 4285.0, 3673.0, 6657.0, 2395.0, 696.0, 580.0, 656.0, 1414.0, 516.0, 430.0, 640.0, 89925.0, 5262.0, 845.0, 631.0, 7835.0, 1635.0, 778.0, 1073.0, 2292.0, 1218.0, 392.0, 608.0, 359.0, 144.0, 84.0, 183.0, 551.0, 53.0, 46.0, 32.0, 17.0, 4.0, 4.0, 21605.0], "colors_val": [0, 6.6788942295777725, 4.046743556568783, -5.389444036892032, 9.249507083689545, -5.715754542052071, -4.857552777096554, -5.815476958162359, -5.243669423791681, -5.629719616635217, -5.903648483041452, -5.959510206011982, -5.930803899779119, -5.389795684691374, -5.7244475027720645, -5.820448730463658, -5.4410449029696615, -5.1761078008073955, -6.118470555587088, 6.75054050378747, -5.693770097635791, -3.770784571769656, -5.619148387073397, -5.248577960759992, -5.985918522466809, -5.926992588870059, -5.374201614066804, -3.2926126730233487, -5.839946950495449, 5.548843353053777, -5.679075942173345, 7.305439746221936, 6.843256447512036, 6.310339381405442, -5.925014214418655, -6.028524662679667, -5.731599071411443, -5.089913540041645, -5.436440127883165, 4.0566518852130855, -5.94271312739445, -5.608294739146546, -5.980476158415721, -5.197488223155706, -5.198417528246925, -5.566162172844739, -5.449036129249618, 6.736557005169606, 4.528877311956896, -5.786934761269554, -5.964467174083187, -5.679042910747818, -5.608731039333964, -5.795791091424818, -5.742589627001745, -5.2498958251330405, -5.7237208922478455, -6.077954661733831, -5.9358404807886895, -5.9252434321923175, -6.00897504986287, -5.998909345348694, -5.9263959275641565, -5.388223445541279, -5.40266725639927, -5.152741393704472, -5.599988744729051, -5.031556462772266, -4.348161810104238, -4.808510808127177, 4.151484956429283, -5.545074845128186, 5.475016818010978, -5.928484372846899, -5.928214396847841, -5.745611664711161, -5.309270473000978, -5.866514530316186, -5.738393321004223, -5.832932856161357, 3.197556674509608, -4.658704939279679, -6.0200139210665435, -6.113721854272005, -6.122201667443338, -6.123379133584252, 9.249507083689545], "hovers": ["<b>Chapter I: Infectious and Parasitic Diseases (A00\u2013B99)</b><br>Total FCE 2023/24: 648,811<br>Total FCE 1998/99: 141,555<br>25-year growth: +358.3%", "<b>A30-A49 \u2014 Other bacterial diseases</b><br>FCE 2023/24: 266,342<br>FCE 1998/99: 21,260<br>25-yr growth: +1,153%<br>4 codes in block", "<b>A00-A09 \u2014 Intestinal infections</b><br>FCE 2023/24: 203,152<br>FCE 1998/99: 39,481<br>25-yr growth: +415%<br>4 codes in block", "<b>B25-B34 \u2014 Other viral diseases</b><br>FCE 2023/24: 96,663<br>FCE 1998/99: 40,232<br>25-yr growth: +140%<br>4 codes in block", "<b>B99 \u2014 Other infectious diseases</b><br>FCE 2023/24: 21,605<br>FCE 1998/99: 199<br>25-yr growth: +10,757%<br>1 codes in block", "<b>B00-B09 \u2014 Viral skin/mucous infections</b><br>FCE 2023/24: 20,362<br>FCE 1998/99: 13,075<br>25-yr growth: +56%<br>4 codes in block", "<b>B35-B49 \u2014 Mycoses</b><br>FCE 2023/24: 11,321<br>FCE 1998/99: 3,424<br>25-yr growth: +231%<br>4 codes in block", "<b>A15-A19 \u2014 Tuberculosis</b><br>FCE 2023/24: 6,134<br>FCE 1998/99: 4,951<br>25-yr growth: +24%<br>4 codes in block", "<b>A80-A89 \u2014 Viral & prion CNS infections</b><br>FCE 2023/24: 5,945<br>FCE 1998/99: 2,202<br>25-yr growth: +170%<br>4 codes in block", "<b>B50-B64 \u2014 Protozoal diseases</b><br>FCE 2023/24: 4,510<br>FCE 1998/99: 2,495<br>25-yr growth: +81%<br>4 codes in block", "<b>B15-B19 \u2014 Viral hepatitis</b><br>FCE 2023/24: 4,327<br>FCE 1998/99: 4,654<br>25-yr growth: -7%<br>4 codes in block", "<b>B20-B24 \u2014 HIV disease</b><br>FCE 2023/24: 3,000<br>FCE 1998/99: 4,171<br>25-yr growth: -28%<br>4 codes in block", "<b>A50-A64 \u2014 Sexually transmitted infections</b><br>FCE 2023/24: 2,795<br>FCE 1998/99: 3,372<br>25-yr growth: -17%<br>4 codes in block", "<b>A65-A79 \u2014 Spirochaetal / Chlamydial / Rickettsial</b><br>FCE 2023/24: 771<br>FCE 1998/99: 321<br>25-yr growth: +140%<br>4 codes in block", "<b>B65-B83 \u2014 Helminthiases</b><br>FCE 2023/24: 770<br>FCE 1998/99: 503<br>25-yr growth: +53%<br>4 codes in block", "<b>B85-B89 \u2014 Pediculosis / acariasis</b><br>FCE 2023/24: 682<br>FCE 1998/99: 558<br>25-yr growth: +22%<br>4 codes in block", "<b>A20-A28 \u2014 Zoonotic bacterial</b><br>FCE 2023/24: 359<br>FCE 1998/99: 157<br>25-yr growth: +129%<br>4 codes in block", "<b>A90-A99 \u2014 Arthropod-borne viral fevers</b><br>FCE 2023/24: 48<br>FCE 1998/99: 17<br>25-yr growth: +182%<br>4 codes in block", "<b>B95-B98 \u2014 Infectious agents (supplementary)</b><br>FCE 2023/24: 25<br>FCE 1998/99: 483<br>25-yr growth: -95%<br>3 codes in block", "<b>A09 \u2014 Other gastroenteritis and colitis of infectious and unspecified origin</b><br>FCE 2023/24: 137,090<br>FCE 1998/99: 10,450<br>25-yr growth: +1,212%<br>vs Ch.I mean (+358%): <b style=color:#8b0000>above</b><br>Block: A00-A09 Intestinal infections", "<b>A08 \u2014 Viral and other specified intestinal infections</b><br>FCE 2023/24: 30,850<br>FCE 1998/99: 19,004<br>25-yr growth: +62%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A00-A09 Intestinal infections", "<b>A04 \u2014 Other bacterial intestinal infections</b><br>FCE 2023/24: 30,076<br>FCE 1998/99: 7,231<br>25-yr growth: +316%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A00-A09 Intestinal infections", "<b>A00-A09-Others (7 codes)</b><br>FCE 2023/24: 5,136<br>FCE 1998/99: 2,796<br>25-yr growth: +84%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A00-A09 Intestinal infections", "<b>A15 \u2014 Respiratory tuberculosis, bacteriologically and histologically confirmed</b><br>FCE 2023/24: 2,634<br>FCE 1998/99: 979<br>25-yr growth: +169%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A15-A19 Tuberculosis", "<b>A16 \u2014 Respiratory tuberculosis, not confirmed bacteriologically or histologically</b><br>FCE 2023/24: 1,470<br>FCE 1998/99: 2,388<br>25-yr growth: -38%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A15-A19 Tuberculosis", "<b>A18 \u2014 Tuberculosis of other organs</b><br>FCE 2023/24: 968<br>FCE 1998/99: 1,148<br>25-yr growth: -16%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A15-A19 Tuberculosis", "<b>A15-A19-Others (2 codes)</b><br>FCE 2023/24: 1,062<br>FCE 1998/99: 436<br>25-yr growth: +144%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A15-A19 Tuberculosis", "<b>A27 \u2014 Leptospirosis</b><br>FCE 2023/24: 160<br>FCE 1998/99: 37<br>25-yr growth: +332%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A20-A28 Zoonotic bacterial", "<b>A28 \u2014 Other zoonotic bacterial diseases, not elsewhere classified</b><br>FCE 2023/24: 89<br>FCE 1998/99: 77<br>25-yr growth: +16%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A20-A28 Zoonotic bacterial", "<b>A23 \u2014 Brucellosis</b><br>FCE 2023/24: 50<br>FCE 1998/99: 7<br>25-yr growth: +614%<br>vs Ch.I mean (+358%): <b style=color:#8b0000>above</b><br>Block: A20-A28 Zoonotic bacterial", "<b>A20-A28-Others (4 codes)</b><br>FCE 2023/24: 60<br>FCE 1998/99: 36<br>25-yr growth: +67%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A20-A28 Zoonotic bacterial", "<b>A41 \u2014 Other sepsis</b><br>FCE 2023/24: 230,023<br>FCE 1998/99: 11,822<br>25-yr growth: +1,846%<br>vs Ch.I mean (+358%): <b style=color:#8b0000>above</b><br>Block: A30-A49 Other bacterial diseases<br><br><b>\u2014 Additional evidence \u2014</b><br>FCE +1,846% | Mean LOS 14.7 \u2192 11.0 days<br>Emergency share 65% \u2192 44%<br><i>Consistent with Sepsis Six reclassification (2012)<br>or improved early-sepsis recognition</i>", "<b>A49 \u2014 Bacterial infection of unspecified site</b><br>FCE 2023/24: 19,626<br>FCE 1998/99: 1,407<br>25-yr growth: +1,295%<br>vs Ch.I mean (+358%): <b style=color:#8b0000>above</b><br>Block: A30-A49 Other bacterial diseases", "<b>A40 \u2014 Streptococcal sepsis</b><br>FCE 2023/24: 10,771<br>FCE 1998/99: 1,069<br>25-yr growth: +908%<br>vs Ch.I mean (+358%): <b style=color:#8b0000>above</b><br>Block: A30-A49 Other bacterial diseases", "<b>A30-A49-Others (12 codes)</b><br>FCE 2023/24: 5,922<br>FCE 1998/99: 6,962<br>25-yr growth: -15%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A30-A49 Other bacterial diseases", "<b>A63 \u2014 Other predominantly sexually transmitted diseases, not elsewhere classified</b><br>FCE 2023/24: 1,149<br>FCE 1998/99: 2,597<br>25-yr growth: -56%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A50-A64 Sexually transmitted infections", "<b>A60 \u2014 Anogenital herpesviral [herpes simplex] infection</b><br>FCE 2023/24: 427<br>FCE 1998/99: 283<br>25-yr growth: +51%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A50-A64 Sexually transmitted infections", "<b>A52 \u2014 Late syphilis</b><br>FCE 2023/24: 392<br>FCE 1998/99: 132<br>25-yr growth: +197%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A50-A64 Sexually transmitted infections", "<b>A50-A64-Others (8 codes)</b><br>FCE 2023/24: 827<br>FCE 1998/99: 360<br>25-yr growth: +130%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A50-A64 Sexually transmitted infections", "<b>A69 \u2014 Other spirochaetal infections</b><br>FCE 2023/24: 613<br>FCE 1998/99: 119<br>25-yr growth: +415%<br>vs Ch.I mean (+358%): <b style=color:#8b0000>above</b><br>Block: A65-A79 Spirochaetal / Chlamydial / Rickettsial", "<b>A74 \u2014 Other diseases caused by chlamydiae</b><br>FCE 2023/24: 58<br>FCE 1998/99: 74<br>25-yr growth: -22%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A65-A79 Spirochaetal / Chlamydial / Rickettsial", "<b>A75 \u2014 Typhus fever</b><br>FCE 2023/24: 28<br>FCE 1998/99: 15<br>25-yr growth: +87%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A65-A79 Spirochaetal / Chlamydial / Rickettsial", "<b>A65-A79-Others (7 codes)</b><br>FCE 2023/24: 72<br>FCE 1998/99: 113<br>25-yr growth: -36%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A65-A79 Spirochaetal / Chlamydial / Rickettsial", "<b>A87 \u2014 Viral meningitis</b><br>FCE 2023/24: 4,125<br>FCE 1998/99: 1,481<br>25-yr growth: +179%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A80-A89 Viral & prion CNS infections", "<b>A86 \u2014 Unspecified viral encephalitis</b><br>FCE 2023/24: 1,222<br>FCE 1998/99: 439<br>25-yr growth: +178%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A80-A89 Viral & prion CNS infections", "<b>A81 \u2014 Atypical virus infections of central nervous system</b><br>FCE 2023/24: 285<br>FCE 1998/99: 144<br>25-yr growth: +98%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A80-A89 Viral & prion CNS infections", "<b>A80-A89-Others (6 codes)</b><br>FCE 2023/24: 313<br>FCE 1998/99: 138<br>25-yr growth: +127%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A80-A89 Viral & prion CNS infections", "<b>A92 \u2014 Other mosquito-borne viral fevers</b><br>FCE 2023/24: 26<br>FCE 1998/99: 2<br>25-yr growth: +1,200%<br>vs Ch.I mean (+358%): <b style=color:#8b0000>above</b><br>Block: A90-A99 Arthropod-borne viral fevers", "<b>A99 \u2014 Unspecified viral haemorrhagic fever</b><br>FCE 2023/24: 11<br>FCE 1998/99: 2<br>25-yr growth: +450%<br>vs Ch.I mean (+358%): <b style=color:#8b0000>above</b><br>Block: A90-A99 Arthropod-borne viral fevers", "<b>A93 \u2014 Other arthropod-borne viral fevers, not elsewhere classified</b><br>FCE 2023/24: 4<br>FCE 1998/99: 3<br>25-yr growth: +33%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A90-A99 Arthropod-borne viral fevers", "<b>A90-A99-Others (2 codes)</b><br>FCE 2023/24: 7<br>FCE 1998/99: 10<br>25-yr growth: -30%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: A90-A99 Arthropod-borne viral fevers", "<b>B02 \u2014 Zoster [herpes zoster]</b><br>FCE 2023/24: 5,747<br>FCE 1998/99: 3,448<br>25-yr growth: +67%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B00-B09 Viral skin/mucous infections", "<b>B00 \u2014 Herpesviral [herpes simplex] infections</b><br>FCE 2023/24: 4,285<br>FCE 1998/99: 2,297<br>25-yr growth: +87%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B00-B09 Viral skin/mucous infections", "<b>B01 \u2014 Varicella [chickenpox]</b><br>FCE 2023/24: 3,673<br>FCE 1998/99: 2,816<br>25-yr growth: +30%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B00-B09 Viral skin/mucous infections", "<b>B00-B09-Others (5 codes)</b><br>FCE 2023/24: 6,657<br>FCE 1998/99: 4,514<br>25-yr growth: +47%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B00-B09 Viral skin/mucous infections", "<b>B17 \u2014 Other acute viral hepatitis</b><br>FCE 2023/24: 2,395<br>FCE 1998/99: 891<br>25-yr growth: +169%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B15-B19 Viral hepatitis", "<b>B15 \u2014 Acute hepatitis A</b><br>FCE 2023/24: 696<br>FCE 1998/99: 454<br>25-yr growth: +53%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B15-B19 Viral hepatitis", "<b>B18 \u2014 Chronic viral hepatitis</b><br>FCE 2023/24: 580<br>FCE 1998/99: 2,499<br>25-yr growth: -77%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B15-B19 Viral hepatitis", "<b>B15-B19-Others (2 codes)</b><br>FCE 2023/24: 656<br>FCE 1998/99: 810<br>25-yr growth: -19%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B15-B19 Viral hepatitis", "<b>B20 \u2014 Human immunodeficiency virus [HIV] disease resulting in infectious and parasitic diseases</b><br>FCE 2023/24: 1,414<br>FCE 1998/99: 1,664<br>25-yr growth: -15%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B20-B24 HIV disease", "<b>B24 \u2014 Unspecified human immunodeficiency virus [HIV] disease</b><br>FCE 2023/24: 516<br>FCE 1998/99: 987<br>25-yr growth: -48%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B20-B24 HIV disease", "<b>B21 \u2014 Human immunodeficiency virus [HIV] disease resulting in malignant neoplasms</b><br>FCE 2023/24: 430<br>FCE 1998/99: 763<br>25-yr growth: -44%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B20-B24 HIV disease", "<b>B20-B24-Others (2 codes)</b><br>FCE 2023/24: 640<br>FCE 1998/99: 757<br>25-yr growth: -15%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B20-B24 HIV disease", "<b>B34 \u2014 Viral infection of unspecified site</b><br>FCE 2023/24: 89,925<br>FCE 1998/99: 37,386<br>25-yr growth: +141%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B25-B34 Other viral diseases", "<b>B27 \u2014 Infectious mononucleosis</b><br>FCE 2023/24: 5,262<br>FCE 1998/99: 2,217<br>25-yr growth: +137%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B25-B34 Other viral diseases", "<b>B25 \u2014 Cytomegaloviral disease</b><br>FCE 2023/24: 845<br>FCE 1998/99: 295<br>25-yr growth: +186%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B25-B34 Other viral diseases", "<b>B25-B34-Others (3 codes)</b><br>FCE 2023/24: 631<br>FCE 1998/99: 334<br>25-yr growth: +89%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B25-B34 Other viral diseases", "<b>B37 \u2014 Candidiasis</b><br>FCE 2023/24: 7,835<br>FCE 1998/99: 2,559<br>25-yr growth: +206%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B35-B49 Mycoses", "<b>B44 \u2014 Aspergillosis</b><br>FCE 2023/24: 1,635<br>FCE 1998/99: 428<br>25-yr growth: +282%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B35-B49 Mycoses", "<b>B35 \u2014 Dermatophytosis</b><br>FCE 2023/24: 778<br>FCE 1998/99: 231<br>25-yr growth: +237%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B35-B49 Mycoses", "<b>B35-B49-Others (9 codes)</b><br>FCE 2023/24: 1,073<br>FCE 1998/99: 206<br>25-yr growth: +421%<br>vs Ch.I mean (+358%): <b style=color:#8b0000>above</b><br>Block: B35-B49 Mycoses", "<b>B50 \u2014 Plasmodium falciparum malaria</b><br>FCE 2023/24: 2,292<br>FCE 1998/99: 1,127<br>25-yr growth: +103%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B50-B64 Protozoal diseases", "<b>B59 \u2014 Pneumocystosis</b><br>FCE 2023/24: 1,218<br>FCE 1998/99: 175<br>25-yr growth: +596%<br>vs Ch.I mean (+358%): <b style=color:#8b0000>above</b><br>Block: B50-B64 Protozoal diseases", "<b>B54 \u2014 Unspecified malaria</b><br>FCE 2023/24: 392<br>FCE 1998/99: 468<br>25-yr growth: -16%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B50-B64 Protozoal diseases", "<b>B50-B64-Others (7 codes)</b><br>FCE 2023/24: 608<br>FCE 1998/99: 725<br>25-yr growth: -16%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B50-B64 Protozoal diseases", "<b>B80 \u2014 Enterobiasis</b><br>FCE 2023/24: 359<br>FCE 1998/99: 245<br>25-yr growth: +47%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B65-B83 Helminthiases", "<b>B67 \u2014 Echinococcosis</b><br>FCE 2023/24: 144<br>FCE 1998/99: 56<br>25-yr growth: +157%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B65-B83 Helminthiases", "<b>B65 \u2014 Schistosomiasis [bilharziasis]</b><br>FCE 2023/24: 84<br>FCE 1998/99: 79<br>25-yr growth: +6%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B65-B83 Helminthiases", "<b>B65-B83-Others (12 codes)</b><br>FCE 2023/24: 183<br>FCE 1998/99: 123<br>25-yr growth: +49%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B65-B83 Helminthiases", "<b>B86 \u2014 Scabies</b><br>FCE 2023/24: 551<br>FCE 1998/99: 467<br>25-yr growth: +18%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B85-B89 Pediculosis / acariasis", "<b>B87 \u2014 Myiasis</b><br>FCE 2023/24: 53<br>FCE 1998/99: 11<br>25-yr growth: +382%<br>vs Ch.I mean (+358%): <b style=color:#8b0000>above</b><br>Block: B85-B89 Pediculosis / acariasis", "<b>B88 \u2014 Other infestations</b><br>FCE 2023/24: 46<br>FCE 1998/99: 13<br>25-yr growth: +254%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B85-B89 Pediculosis / acariasis", "<b>B85-B89-Others (2 codes)</b><br>FCE 2023/24: 32<br>FCE 1998/99: 67<br>25-yr growth: -52%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B85-B89 Pediculosis / acariasis", "<b>B96 \u2014 Other specified bacterial agents as the cause of diseases classified to other chapters</b><br>FCE 2023/24: 17<br>FCE 1998/99: 232<br>25-yr growth: -93%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B95-B98 Infectious agents (supplementary)", "<b>B95 \u2014 Streptococcus and staphylococcus as the cause of diseases classified to other chapters</b><br>FCE 2023/24: 4<br>FCE 1998/99: 115<br>25-yr growth: -97%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B95-B98 Infectious agents (supplementary)", "<b>B97 \u2014 Viral agents as the cause of diseases classified to other chapters</b><br>FCE 2023/24: 4<br>FCE 1998/99: 136<br>25-yr growth: -97%<br>vs Ch.I mean (+358%): <b style=color:#1a4e8a>below</b><br>Block: B95-B98 Infectious agents (supplementary)", "<b>B99 \u2014 Other and unspecified infectious diseases</b><br>FCE 2023/24: 21,605<br>FCE 1998/99: 199<br>25-yr growth: +10,757%<br>vs Ch.I mean (+358%): <b style=color:#8b0000>above</b><br>Block: B99 Other infectious diseases"], "max_dev": 9.249507083689545, "chapter_mean": 358.3455194094168, "spark_years": [1998.5, 1999.5, 2000.5, 2001.5, 2002.5, 2003.5, 2004.5, 2005.5, 2006.5, 2007.5, 2008.5, 2009.5, 2010.5, 2011.5, 2012.5, 2013.5, 2014.5, 2015.5, 2016.5, 2017.5, 2018.5, 2019.5, 2020.5, 2021.5, 2022.5, 2023.5], "spark_fce": [11.822, 13.006, 14.194, 16.224, 18.954, 21.729, 25.355, 28.192, 31.146, 32.048, 33.036, 35.012, 40.832, 48.425, 65.968, 75.344, 92.953, 115.841, 142.668, 393.539, 299.061, 276.587, 193.761, 225.027, 226.142, 230.023], "spark_er": [65.06513280324818, 65.23912040596647, 62.92799774552628, 59.44896449704142, 58.05107101403397, 56.64779787380919, 54.364030763163086, 53.40876844494892, 53.34874462210236, 53.28881677483774, 52.267223634822614, 49.911458928367416, 50.93798981191222, 50.8435725348477, 51.91456463739995, 51.85681673391378, 52.45123879810226, 51.85728714358474, 50.082709507387776, 45.991629800350154, 45.68399089149037, 45.38788880171519, 44.825842145736246, 44.61197989574585, 44.19479795880464, 43.52695165266082], "tick_vals": [-6.085286163663873, -0.2967801165113205, 6.296472801728079, 7.879539176051031, 9.173951710756809], "tick_labs": ["\u221280%", "+358%<br>(Ch.I mean)", "+900%", "+3,000%", "+10,000%"]};
+
+const treemap = {
+  type: 'treemap',
+  ids: D.ids, labels: D.labels, parents: D.parents, values: D.values,
+  branchvalues: 'remainder',
+  hovertext: D.hovers, hoverinfo: 'text',
+  textfont: { family: 'Arial, sans-serif', size: 12 },
+  pathbar: { visible: true, thickness: 24, textfont: { size: 11 } },
+  tiling: { pad: 2, packing: 'squarify' },
+  marker: {
+    colors: D.colors_val,
+    colorscale: [
+      [0.0, '#0b3d78'], [0.22, '#3d7ab8'], [0.40, '#9ac1de'],
+      [0.50, '#f5f5f5'],
+      [0.60, '#f7a897'], [0.78, '#d9372a'], [1.0, '#6d0000']
+    ],
+    cmid: 0, cmin: -D.max_dev, cmax: D.max_dev,
+    line: { color: 'white', width: 1.6 },
+    colorbar: {
+      title: { text: '25-yr growth<br>rate', font: { size: 12 } },
+      tickvals: D.tick_vals, ticktext: D.tick_labs,
+      thickness: 14, len: 0.65, x: 1.02
+    }
+  }
+};
+
+Plotly.newPlot('tm', [treemap], {
+  margin: { t: 10, l: 5, r: 110, b: 5 },
+  paper_bgcolor: 'white',
+  autosize: true
+}, { responsive: true, displayModeBar: true,
+     toImageButtonOptions: { format: 'png', filename: 'chapter1_treemap', scale: 2 } });
+
+// --- Sparkline ---
+// The 2017 peak annotation and Sepsis Six marker must NOT collide.
+// Sepsis Six at x=2012 (vertical line). Peak annotation anchored at 2017, arrow pointing up-left to avoid Sepsis Six label.
+const peakIdx = D.spark_fce.indexOf(Math.max(...D.spark_fce));
+const fceTrace = {
+  x: D.spark_years, y: D.spark_fce,
+  type: 'scatter', mode: 'lines', name: 'FCE (k)',
+  line: { color: '#c0392b', width: 2.3 },
+  fill: 'tozeroy', fillcolor: 'rgba(192,57,43,0.12)',
+  hovertemplate: '%{x:.0f}: %{y:.0f}k FCE<extra></extra>'
+};
+const erTrace = {
+  x: D.spark_years, y: D.spark_er,
+  type: 'scatter', mode: 'lines', name: 'Emergency %',
+  line: { color: '#2980b9', width: 1.4, dash: 'dash' },
+  yaxis: 'y2',
+  hovertemplate: '%{x:.0f}: %{y:.0f}% emergency<extra></extra>'
+};
+Plotly.newPlot('spark', [fceTrace, erTrace], {
+  margin: { t: 22, l: 40, r: 38, b: 26 },
+  xaxis: {
+    tickmode: 'array',
+    tickvals: [1998, 2005, 2012, 2017, 2023],
+    showgrid: false, zeroline: false,
+    tickfont: { size: 9 }
+  },
+  yaxis: {
+    title: { text: 'FCE (k)', font: { size: 9 }, standoff: 4 },
+    showgrid: false, zeroline: false,
+    tickfont: { size: 9 }
+  },
+  yaxis2: {
+    title: { text: 'ER %', font: { size: 9 }, standoff: 4 },
+    overlaying: 'y', side: 'right',
+    range: [40, 70],
+    showgrid: false, zeroline: false,
+    tickfont: { size: 9 }
+  },
+  shapes: [{
+    type: 'line', x0: 2012, x1: 2012,
+    yref: 'paper', y0: 0, y1: 1,
+    line: { color: '#999', width: 1, dash: 'dot' }
+  }],
+  annotations: [
+    {
+      // Sepsis Six — label BELOW the axis top to stay out of peak area
+      x: 2012, xref: 'x',
+      y: 0.25, yref: 'paper',
+      text: 'Sepsis Six<br>(2012)',
+      showarrow: false,
+      font: { size: 8, color: '#555', style: 'italic' },
+      xanchor: 'left', yanchor: 'middle',
+      xshift: 4, align: 'left',
+      bgcolor: 'rgba(255,255,255,0.85)',
+      borderpad: 2
+    },
+    {
+      // 2017 peak — arrow points RIGHT-UP to the peak, label placed to the LEFT
+      // so it does not collide with Sepsis Six vertical line
+      x: D.spark_years[peakIdx], y: D.spark_fce[peakIdx],
+      text: '2017/18 peak<br>(HES re-coding)',
+      showarrow: true, arrowhead: 2,
+      ax: 55, ay: 25,          // label offset toward the RIGHT-DOWN
+      font: { size: 8, color: '#333' },
+      arrowcolor: '#888', arrowwidth: 0.8,
+      bgcolor: 'rgba(255,255,255,0.92)',
+      borderpad: 2,
+      xanchor: 'left'
+    }
+  ],
+  showlegend: false,
+  paper_bgcolor: 'white', plot_bgcolor: 'white'
+}, { displayModeBar: false, responsive: true });
+</script>
+</body>
+</html>
