@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.Python
+*.so
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Data files (raw HES Excel — too large, available from NHS Digital)
+*.xlsx
+*.xls
+hes_3char_all_years.csv
+hes_summary_all_years.csv
+
+# Local outputs / scratch
+*.log
+scratch/
+tmp/
